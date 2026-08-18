@@ -60,3 +60,18 @@ const eliminarNota = (titulo) => {
         console.log('⚠️  No se encontró ninguna nota con ese título.');
     }
 };
+
+// --- Lógica de la Terminal ---
+const comando = process.argv[2];
+const titulo = process.argv[3];
+const contenido = process.argv[4];
+
+if (comando === 'agregar') {
+    agregarNota(titulo, contenido);
+} else if (comando === 'listar') {
+    listarNotas();
+} else if (comando === 'eliminar') {
+    eliminarNota(titulo);
+} else {
+    console.log('Comando no reconocido. Usa: agregar, listar o eliminar.');
+}
