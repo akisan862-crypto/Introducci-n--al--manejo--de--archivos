@@ -31,3 +31,32 @@ const agregarNota = (titulo, contenido) => {
         console.log('⚠️  Error: Ya existe una nota con ese título.');
     }
 };
+
+// 2. Leer todas las notas
+const listarNotas = () => {
+    const notas = cargarNotas();
+    
+    if (notas.length === 0) {
+        console.log('📂 No tienes notas guardadas.');
+        return;
+    }
+
+    console.log('--- Tus Notas Personales ---');
+    notas.forEach((nota, index) => {
+        console.log(`${index + 1}. ${nota.titulo}`);
+        console.log(`   ${nota.contenido}\n`);
+    });
+};
+
+// 3. Eliminar una nota
+const eliminarNota = (titulo) => {
+    const notas = cargarNotas();
+    const notasRestantes = notas.filter((nota) => nota.titulo !== titulo);
+
+    if (notas.length > notasRestantes.length) {
+        guardarNotas(notasRestantes);
+        console.log(`🗑️  ¡La nota "${titulo}" fue eliminada!`);
+    } else {
+        console.log('⚠️  No se encontró ninguna nota con ese título.');
+    }
+};
